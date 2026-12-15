@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "AI 对话同步 · Gemini + 豆包",
+  "version": "1.0.0",
+  "description": "自动增量导出 Gemini 与豆包的新对话为 Markdown：最新对话始终排 001、图片独立 images 文件夹、豆包置顶/项目分类归档，通过本机同步服务直接写入你的本地数据库。",
+  "permissions": [
+    "alarms",
+    "downloads",
+    "storage",
+    "tabs"
+  ],
+  "background": {
+    "service_worker": "bg.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    },
+    "default_title": "AI 对话同步"
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "24": "icons/icon-24.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "64": "icons/icon-64.png",
+    "128": "icons/icon-128.png"
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "content-gemini.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.doubao.com/*",
+        "https://*.doubao.com/*"
+      ],
+      "js": [
+        "content-doubao.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

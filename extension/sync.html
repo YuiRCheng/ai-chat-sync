@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 对话同步</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 20px 24px;
+        font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+        background: #f7f5f0;
+        color: #2b2a26;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0 0 6px;
+        font-weight: 600;
+      }
+      #status {
+        color: #6b6658;
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+      #log {
+        font-family: Consolas, "Courier New", monospace;
+        font-size: 12px;
+        line-height: 1.55;
+        white-space: pre-wrap;
+        word-break: break-all;
+        color: #4b4638;
+        background: #fffdf8;
+        border: 1px solid #e6e0d2;
+        border-radius: 8px;
+        padding: 12px 14px;
+        max-height: 70vh;
+        overflow: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>AI 对话同步</h1>
+    <div id="status">准备中…</div>
+    <pre id="log"></pre>
+    <script src="jszip.min.js"></script>
+    <script src="sync.js"></script>
+  </body>
+</html>

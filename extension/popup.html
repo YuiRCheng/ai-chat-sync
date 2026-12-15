@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 对话同步</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <header class="head">
+        <div class="head-left">
+          <img class="pop-icon" src="icons/icon-32.png" alt="" />
+          <h1>AI 对话同步</h1>
+        </div>
+        <span id="serverBadge" class="badge">检查服务…</span>
+      </header>
+
+      <section class="source" id="geminiCard">
+        <div class="source-head">
+          <span class="name">Gemini</span>
+          <span class="meta" id="geminiMeta">—</span>
+        </div>
+        <div class="msg" id="geminiMsg">尚未同步</div>
+      </section>
+
+      <section class="source" id="doubaoCard">
+        <div class="source-head">
+          <span class="name">豆包</span>
+          <span class="meta" id="doubaoMeta">—</span>
+        </div>
+        <div class="msg" id="doubaoMsg">尚未同步</div>
+      </section>
+
+      <div class="actions">
+        <button id="syncAllBtn" class="primary" type="button">立即同步全部（仅新增）</button>
+        <div class="row">
+          <button id="syncGeminiBtn" type="button">只同步 Gemini</button>
+          <button id="syncDoubaoBtn" type="button">只同步豆包</button>
+        </div>
+        <button id="openDashBtn" class="dash-btn" type="button">打开主控台</button>
+      </div>
+
+      <div id="tip" class="tip" role="status"></div>
+      <p class="foot">后台每 4 小时 / Chrome 启动后自动增量同步一次；只导出没导过的对话。</p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

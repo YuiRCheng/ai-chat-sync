@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+extension/seed.json.bak
+server/config.json
+server/state.json
+server/index_cache.json
+server/sync_events.jsonl
+server/debug_last.json
+*.tmp
+.reorder-*

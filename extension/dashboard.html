@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 对话同步 · 主控台</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <img class="app-icon" src="icons/icon-48.png" alt="AI 对话同步" />
+          <div class="brand-text">
+            <div class="brand-line">
+              <h1>AI 对话同步</h1>
+              <span class="tag">主控台</span>
+            </div>
+            <p class="subtitle">自动增量导出 · 001 始终最新 · 图片独立归档 · 置顶/项目分类</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span id="serverBadge" class="badge">检查服务…</span>
+          <button id="themeToggle" class="ghost-btn" type="button" title="切换浅色 / 深色">☾ 深色</button>
+        </div>
+      </header>
+
+      <section class="toolbar card">
+        <div class="toolbar-left">
+          <button id="syncAllBtn" class="primary-btn" type="button">立即同步全部</button>
+          <button class="secondary-btn" type="button" data-run="gemini">只同步 Gemini</button>
+          <button class="secondary-btn" type="button" data-run="doubao">只同步豆包</button>
+        </div>
+        <div class="toolbar-right">
+          <span id="tip" class="tip"></span>
+          <label class="switch" title="关闭后只响应手动同步；打开时每 4 小时自动检查一次">
+            <input type="checkbox" id="autoToggle" checked />
+            <span class="slider"></span>
+            <span class="switch-label">自动维护</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="bento">
+        <article class="card" id="card-gemini">
+          <div class="card-head">
+            <div class="card-title"><span class="dot indigo"></span><h2>Gemini</h2></div>
+            <span class="pill" id="geminiStatus">—</span>
+          </div>
+          <div class="big-num"><span id="geminiCount">—</span> <small>篇对话</small></div>
+          <div class="dir-row">
+            <code id="geminiDir">—</code>
+            <div class="dir-actions">
+              <button class="secondary-btn small" data-pick="gemini" type="button">修改文件夹</button>
+              <button class="ghost-btn small" data-open="gemini" type="button">打开文件夹</button>
+            </div>
+          </div>
+          <ul class="latest" id="geminiLatest"></ul>
+          <div class="meta" id="geminiRun">尚未同步</div>
+          <div class="card-actions">
+            <button class="secondary-btn small" data-run="gemini" type="button">只同步 Gemini</button>
+          </div>
+        </article>
+
+        <article class="card" id="card-doubao">
+          <div class="card-head">
+            <div class="card-title"><span class="dot teal"></span><h2>豆包</h2></div>
+            <span class="pill" id="doubaoStatus">—</span>
+          </div>
+          <div class="big-num"><span id="doubaoCount">—</span> <small>篇对话</small></div>
+          <div class="dir-row">
+            <code id="doubaoDir">—</code>
+            <div class="dir-actions">
+              <button class="secondary-btn small" data-pick="doubao" type="button">修改文件夹</button>
+              <button class="ghost-btn small" data-open="doubao" type="button">打开文件夹</button>
+            </div>
+          </div>
+          <div class="archive-row" id="doubaoArchives">
+            <span class="mini-chip">置顶归档 <b id="pinnedCount">0</b></span>
+            <span class="mini-chip">项目归档 <b id="projectCount">0</b></span>
+          </div>
+          <ul class="latest" id="doubaoLatest"></ul>
+          <div class="meta" id="doubaoRun">尚未同步</div>
+          <div class="card-actions">
+            <button class="secondary-btn small" data-run="doubao" type="button">只同步豆包</button>
+          </div>
+        </article>
+
+        <article class="card span-2" id="logCard">
+          <div class="card-head">
+            <div class="card-title"><span class="dot slate"></span><h2>维护日志</h2></div>
+            <span class="muted-small" id="logMeta">最近事件</span>
+          </div>
+          <div id="log" class="log"></div>
+        </article>
+      </section>
+
+      <footer class="footer">
+        <span>本地同步服务 <code>127.0.0.1:47821</code></span>
+        <span id="serviceMeta"></span>
+        <span>格式：<code>001 标题.md</code> + <code>images\&lt;会话id&gt;\</code></span>
+      </footer>
+    </div>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
